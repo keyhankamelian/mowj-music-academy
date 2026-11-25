@@ -10,7 +10,6 @@ import Media from "@/components/sections/Media";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import Testimonials from "@/components/sections/Testimonials";
 import WhyMowj from "@/components/sections/WhyMowj";
-import type { Promo } from "@/lib/promo";
 
 /**
  * Ad landing page (/lessons/*): pricing up front and the lead form inline, so
@@ -25,8 +24,8 @@ type LessonLandingPageProps = {
   details?: ReactNode;
   /** Which format's rates and lesson lengths to show. */
   format: LessonFormat;
-  /** Limited-time online prices, if any. */
-  onlinePromo?: Promo | null;
+  /** Line under the intro; defaults to the enrollment note. */
+  heroLine?: string;
   /** Saved with each lead, e.g. "In-Studio (Echo Park)". */
   lessonFormat: string;
   bookText: string;
@@ -42,11 +41,10 @@ export default function LessonLandingPage({
   highlights,
   details,
   format,
-  onlinePromo,
+  heroLine = "Fall 2026 \u00b7 Limited Spots Remain",
   lessonFormat,
   bookText,
 }: LessonLandingPageProps) {
-  const promo = format === "online" ? onlinePromo : null;
   return (
     <>
       <Hero>
@@ -60,7 +58,7 @@ export default function LessonLandingPage({
           {intro}
         </p>
         <p className="mt-10 font-display text-xl font-bold sm:text-2xl">
-          {promo ? promo.heroLine : "Fall 2026 \u00b7 Limited Spots Remain"}
+          {heroLine}
         </p>
         <div className="mt-12">
           <a href="#book" className="pill-btn">
@@ -97,7 +95,7 @@ export default function LessonLandingPage({
       {details && <Reveal>{details}</Reveal>}
 
       <Reveal>
-        <LessonRates format={format} onlinePromo={onlinePromo} />
+        <LessonRates format={format} />
       </Reveal>
 
       <section id="book" className="scroll-mt-6 bg-white text-black">
@@ -113,7 +111,7 @@ export default function LessonLandingPage({
           <div className="mt-12">
             <ContactForm
               lessonFormat={lessonFormat}
-              lessonLengths={lessonLengthOptions(format, onlinePromo)}
+              lessonLengths={lessonLengthOptions(format)}
             />
           </div>
         </div>
