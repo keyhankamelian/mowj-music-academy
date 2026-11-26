@@ -32,7 +32,7 @@ export default function OnlineLessonsPage() {
       ]}
       details={<OnlineLessons />}
       format="online"
-      heroLine="Trial Lesson $50 \u00b7 First Month $200"
+      heroLine="Trial Lesson $50 · First Month $200"
       lessonFormat="Online"
       bookText="Choose a trial lesson or your first month, fill out the form, and we’ll reach out to schedule your first online lesson."
     />
