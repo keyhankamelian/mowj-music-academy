@@ -96,7 +96,7 @@ export default function ContactForm({
         </p>
         <p className="mt-3 text-black/70">
           Your message has been sent. We&rsquo;ll be in touch soon to schedule
-          your complimentary intro call.
+          your first lesson.
         </p>
       </div>
     );
