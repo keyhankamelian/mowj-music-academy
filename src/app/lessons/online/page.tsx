@@ -7,8 +7,11 @@ import OnlineLessons from "@/components/sections/OnlineLessons";
 export const metadata: Metadata = {
   title: "Online Piano Lessons | Mowj Music Academy",
   description:
-    "Live, one-on-one online piano lessons anywhere in the US and Canada, for all ages, levels and styles. Book your trial lesson for Fall 2026.",
+    "Live, one-on-one online piano lessons anywhere in the US and Canada, for all ages, levels and styles. Start with 4 private lessons for $350.",
 };
+
+// Re-render hourly so the Starter Package ends on its own.
+export const revalidate = 3600;
 
 export default function OnlineLessonsPage() {
   return (
@@ -32,9 +35,8 @@ export default function OnlineLessonsPage() {
       ]}
       details={<OnlineLessons />}
       format="online"
-      heroLine="Trial Lesson $50 · First Month $200"
       lessonFormat="Online"
-      bookText="Choose a trial lesson or your first month, fill out the form, and we’ll reach out to schedule your first online lesson."
+      bookText="Fill out the form and we’ll reach out within a day to set your weekly lesson time and get you started online."
     />
   );
 }

@@ -10,6 +10,7 @@ import Media from "@/components/sections/Media";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import Testimonials from "@/components/sections/Testimonials";
 import WhyMowj from "@/components/sections/WhyMowj";
+import { activeStarterPackage } from "@/lib/offer";
 
 /**
  * Ad landing page (/lessons/*): pricing up front and the lead form inline, so
@@ -24,8 +25,6 @@ type LessonLandingPageProps = {
   details?: ReactNode;
   /** Which format's rates and lesson lengths to show. */
   format: LessonFormat;
-  /** Line under the intro; defaults to the enrollment note. */
-  heroLine?: string;
   /** Saved with each lead, e.g. "In-Studio (Echo Park)". */
   lessonFormat: string;
   bookText: string;
@@ -41,10 +40,11 @@ export default function LessonLandingPage({
   highlights,
   details,
   format,
-  heroLine = "Fall 2026 \u00b7 Limited Spots Remain",
   lessonFormat,
   bookText,
 }: LessonLandingPageProps) {
+  // Pages using this template set `revalidate`, so the package ends on time.
+  const pkg = activeStarterPackage();
   return (
     <>
       <Hero>
@@ -58,11 +58,18 @@ export default function LessonLandingPage({
           {intro}
         </p>
         <p className="mt-10 font-display text-xl font-bold sm:text-2xl">
-          {heroLine}
+          {pkg
+            ? `${pkg.name} \u00b7 ${pkg.lessons} Lessons for $${pkg.price}`
+            : "Now Enrolling \u00b7 Limited Spots"}
         </p>
+        {pkg && (
+          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
+            Through {pkg.deadline}
+          </p>
+        )}
         <div className="mt-12">
-          <a href="#book" className="pill-btn">
-            Book Your Trial Lesson
+          <a href={pkg ? "#package" : "#book"} className="pill-btn">
+            {pkg ? "See the Starter Package" : "Book Your Lessons"}
           </a>
         </div>
       </Hero>
@@ -95,14 +102,14 @@ export default function LessonLandingPage({
       {details && <Reveal>{details}</Reveal>}
 
       <Reveal>
-        <LessonRates format={format} />
+        <LessonRates format={format} starterPackage={pkg} />
       </Reveal>
 
       <section id="book" className="scroll-mt-6 bg-white text-black">
         <div className="mx-auto max-w-2xl px-6 py-16 md:py-24">
           <div className="text-center">
             <h2 className="section-title font-display font-extrabold uppercase tracking-tight">
-              Book Your Trial Lesson
+              Book Your Lessons
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-black/80 sm:text-lg">
               {bookText}
@@ -111,7 +118,7 @@ export default function LessonLandingPage({
           <div className="mt-12">
             <ContactForm
               lessonFormat={lessonFormat}
-              lessonLengths={lessonLengthOptions(format)}
+              lessonLengths={lessonLengthOptions(format, pkg)}
             />
           </div>
         </div>
@@ -125,8 +132,8 @@ export default function LessonLandingPage({
       <Reveal>
         <Media />
         <div className="bg-white pb-20 text-center md:pb-28">
-          <a href="#book" className={darkButton}>
-            Book Your Trial Lesson
+          <a href={pkg ? "#package" : "#book"} className={darkButton}>
+            {pkg ? "See the Starter Package" : "Book Your Lessons"}
           </a>
         </div>
       </Reveal>

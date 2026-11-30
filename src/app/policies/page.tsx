@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Tuition, billing, cancellation, make-up and scheduling policies for private piano lessons at Mowj Music Academy.",
 };
 
-const EFFECTIVE_DATE = "October 22, 2026";
+const EFFECTIVE_DATE = "November 30, 2026";
 
 const policies: { title: string; items: ReactNode[] }[] = [
   {
@@ -19,6 +19,7 @@ const policies: { title: string; items: ReactNode[] }[] = [
       "Monthly tuition covers 4 weekly lessons. Lessons continue in months with a fifth week, and the fifth lesson is billed at your regular per-lesson rate.",
       "Payment is due on the 1st of each month by Zelle, Venmo or PayPal. Payment details are shared when you enroll.",
       "Your first month is prorated from your start date. There is no registration fee or deposit.",
+      "If you start with a Starter Package, it’s paid in full when you enroll and covers your first 4 weekly lessons. If your first lesson isn’t the right fit, the remaining lessons in the package are refunded in full.",
       "If payment is more than 7 days late, lessons are paused until the balance is settled, and your weekly time slot may be offered to another student.",
     ],
   },

@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Contact | Mowj Music Academy",
   description:
-    "Book a complimentary intro call with Mowj Music Academy to start private piano lessons — online (US & Canada) or in-studio (Echo Park, Los Angeles).",
+    "Get in touch with Mowj Music Academy to start private piano lessons — online (US & Canada) or in-studio (Echo Park, Los Angeles).",
 };
 
 export default function Contact() {
@@ -26,9 +26,9 @@ export default function Contact() {
                 Begin Your Piano Journey
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-black/80 sm:text-lg">
-                Fill out the form below to schedule your complimentary intro
-                call. We&rsquo;ll go over your goals, lesson details and set up
-                a trial lesson to kickstart your musical journey.
+                Fill out the form below and we&rsquo;ll reach out within a day
+                to talk through your goals, answer any questions and set your
+                weekly lesson time.
               </p>
             </div>
 

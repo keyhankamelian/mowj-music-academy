@@ -1,3 +1,5 @@
+import { starterPackageOption, type StarterPackage } from "@/lib/offer";
+
 export type LessonFormat = "in-studio" | "online";
 
 const LESSONS_PER_MONTH = 4;
@@ -14,45 +16,25 @@ export const rates: {
   {
     minutes: 30,
     length: "30 Minute Lesson",
-    prices: { "in-studio": 80, online: 60 },
+    prices: { "in-studio": 80, online: 80 },
   },
   {
     minutes: 45,
     length: "45 Minute Lesson",
-    prices: { "in-studio": 105, online: 85 },
+    prices: { "in-studio": 105, online: 105 },
   },
   { minutes: 60, length: "60 Minute Lesson", prices: { "in-studio": 130 } },
 ];
 
-/** Ways for new online students to start, shown on the online landing page. */
-export const onlineStarterOffers = [
-  {
-    title: "Trial Lesson",
-    detail: "One 30-minute lesson",
-    price: 50,
-  },
-  {
-    title: "First Month",
-    detail: `${LESSONS_PER_MONTH} weekly 30-minute lessons`,
-    price: 200,
-  },
-];
-
-const formatLabels: Record<LessonFormat, string> = {
-  "in-studio": "In-Studio",
-  online: "Online",
-};
-
-/** Lesson rate options as "30 Minute Lesson ($80)" for the lead form. */
-export function lessonLengthOptions(format: LessonFormat) {
+/** Lesson options as "30 Minute Lesson ($80)" for the lead form. */
+export function lessonLengthOptions(
+  format: LessonFormat,
+  pkg?: StarterPackage | null,
+) {
   const lengths = rates
     .filter((rate) => rate.prices[format] !== undefined)
     .map((rate) => `${rate.length} ($${rate.prices[format]})`);
-  if (format !== "online") return lengths;
-  return [
-    ...onlineStarterOffers.map((o) => `${o.title}: ${o.detail} ($${o.price})`),
-    ...lengths,
-  ];
+  return pkg ? [starterPackageOption(pkg), ...lengths] : lengths;
 }
 
 const priceClass =
@@ -61,42 +43,79 @@ const labelClass =
   "text-xs font-semibold uppercase tracking-[0.2em] text-black/60 sm:text-[13px]";
 const itemTitleClass =
   "font-display text-xl font-extrabold uppercase tracking-wide sm:text-2xl";
+const darkButton =
+  "inline-flex items-center justify-center rounded-full bg-neutral-800 px-12 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-black";
+
+/** Highlighted Starter Package card with its buy button. */
+export function StarterPackageCard({
+  pkg,
+  bookHref = "#book",
+}: {
+  pkg: StarterPackage;
+  /** Where Book goes while there's no payment link. */
+  bookHref?: string;
+}) {
+  const href = pkg.paymentUrl || bookHref;
+  return (
+    <div className="mx-auto max-w-xl rounded-3xl border border-black/15 px-6 py-10 sm:px-10">
+      <p className="text-xs font-bold uppercase tracking-[0.25em] text-black/60 sm:text-[13px]">
+        New Students &middot; Online or In-Studio
+      </p>
+      <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+        {pkg.name}
+      </h2>
+      <p className="mt-3 text-base text-black/75 sm:text-lg">
+        {pkg.lessons} weekly {pkg.minutes}-minute private lessons
+      </p>
+      <div className="mt-6 flex items-baseline justify-center gap-3">
+        <s className="font-display text-xl font-semibold text-black/40 sm:text-2xl">
+          ${pkg.regularPrice}
+        </s>
+        <span className="font-display text-4xl font-bold text-black sm:text-5xl">
+          ${pkg.price}
+        </span>
+      </div>
+      <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-black/60">
+        Save ${pkg.regularPrice - pkg.price} &middot; Enroll by {pkg.deadline}
+      </p>
+      <p className="mx-auto mt-6 max-w-sm text-[15px] leading-relaxed text-black/75 sm:text-base">
+        {pkg.guarantee}
+      </p>
+      <div className="mt-8">
+        <a
+          href={href}
+          className={darkButton}
+          {...(pkg.paymentUrl
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+        >
+          {pkg.paymentUrl ? "Get the Starter Package" : "Book Your Package"}
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export default function LessonRates({
   format,
+  starterPackage,
+  bookHref,
 }: {
   /** Show one format's rates (landing pages). Omit to show both. */
   format?: LessonFormat;
+  /** New-student package shown above the rates, while it's offered. */
+  starterPackage?: StarterPackage | null;
+  /** Where the package's Book button goes on pages without a form. */
+  bookHref?: string;
 }) {
   const formats: LessonFormat[] = format ? [format] : ["in-studio", "online"];
-  const regularOnline30 = rates[0].prices.online ?? 0;
 
   return (
     <section className="bg-white text-black">
       <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-24">
-        {format === "online" && (
-          <div className="mb-20 md:mb-28">
-            <h2 className="section-title font-display font-extrabold uppercase tracking-tight">
-              Get Started
-            </h2>
-            <ul className="arpeggio mx-auto mt-12 grid max-w-2xl gap-6 sm:grid-cols-2">
-              {onlineStarterOffers.map((offer) => (
-                <li
-                  key={offer.title}
-                  className="rounded-2xl border border-black/15 px-6 py-8"
-                >
-                  <div className={itemTitleClass}>{offer.title}</div>
-                  <p className="mt-2 text-[15px] text-black/70">
-                    {offer.detail}
-                  </p>
-                  <div className={`mt-4 ${priceClass}`}>${offer.price}</div>
-                </li>
-              ))}
-            </ul>
-            <p className="mx-auto mt-8 max-w-xl text-[15px] leading-relaxed text-black/75 sm:text-base">
-              After your first month, lessons continue at the regular rate of $
-              {regularOnline30} per 30-minute lesson, billed monthly.
-            </p>
+        {starterPackage && (
+          <div id="package" className="mb-20 scroll-mt-6 md:mb-28">
+            <StarterPackageCard pkg={starterPackage} bookHref={bookHref} />
           </div>
         )}
 
@@ -120,20 +139,14 @@ export default function LessonRates({
               const offered = formats.filter(
                 (f) => rate.prices[f] !== undefined,
               );
+              // Online and in-studio cost the same, so show one price.
+              const price = rate.prices[offered[0]];
               return (
                 <li key={rate.length}>
                   <div className={itemTitleClass}>{rate.length}</div>
-                  <div className="mt-1 flex flex-wrap items-baseline justify-center gap-x-8 gap-y-1">
-                    {offered.map((f) => (
-                      <div key={f} className="flex items-baseline gap-2.5">
-                        <span className={priceClass}>${rate.prices[f]}</span>
-                        <span className={labelClass}>
-                          {format || offered.length === 1
-                            ? "per lesson"
-                            : formatLabels[f]}
-                        </span>
-                      </div>
-                    ))}
+                  <div className="mt-1 flex items-baseline justify-center gap-2.5">
+                    <span className={priceClass}>${price}</span>
+                    <span className={labelClass}>per lesson</span>
                   </div>
                 </li>
               );
@@ -142,8 +155,8 @@ export default function LessonRates({
 
         <div className="mt-16 space-y-4 text-[15px] leading-relaxed text-black/75 sm:text-base">
           <p>
-            {!format && "Rates are per lesson. "}Lessons are billed monthly,
-            based on {LESSONS_PER_MONTH} weekly lessons per month.
+            Lessons are billed monthly, based on {LESSONS_PER_MONTH} weekly
+            lessons per month.
           </p>
           {!format && <p>60-minute lessons are available in-studio only.</p>}
           <p className="italic">All Rates in USD.</p>

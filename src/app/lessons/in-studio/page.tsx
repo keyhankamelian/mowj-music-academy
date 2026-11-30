@@ -5,8 +5,11 @@ import LessonLandingPage from "@/components/LessonLandingPage";
 export const metadata: Metadata = {
   title: "In-Studio Piano Lessons in Echo Park | Mowj Music Academy",
   description:
-    "Private, one-on-one piano lessons in Echo Park, Los Angeles, for all ages, levels and styles. Book your trial lesson for Fall 2026.",
+    "Private, one-on-one piano lessons in Echo Park, Los Angeles, for all ages, levels and styles. Start with 4 private lessons for $350.",
 };
+
+// Re-render hourly so the Starter Package ends on its own.
+export const revalidate = 3600;
 
 export default function InStudioLessons() {
   return (
@@ -30,7 +33,7 @@ export default function InStudioLessons() {
       ]}
       format="in-studio"
       lessonFormat="In-Studio (Echo Park)"
-      bookText="Fill out the form and we’ll reach out to schedule a complimentary intro call and your first lesson at the Echo Park studio."
+      bookText="Fill out the form and we’ll reach out within a day to set your weekly lesson time at the Echo Park studio."
     />
   );
 }
