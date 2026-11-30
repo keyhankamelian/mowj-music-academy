@@ -1,3 +1,4 @@
+import BuyPackageButton from "@/components/BuyPackageButton";
 import { starterPackageOption, type StarterPackage } from "@/lib/offer";
 
 export type LessonFormat = "in-studio" | "online";
@@ -55,7 +56,6 @@ export function StarterPackageCard({
   /** Where Book goes while there's no payment link. */
   bookHref?: string;
 }) {
-  const href = pkg.paymentUrl || bookHref;
   return (
     <div className="mx-auto max-w-xl rounded-3xl border border-black/15 px-6 py-10 sm:px-10">
       <p className="text-xs font-bold uppercase tracking-[0.25em] text-black/60 sm:text-[13px]">
@@ -82,15 +82,24 @@ export function StarterPackageCard({
         {pkg.guarantee}
       </p>
       <div className="mt-8">
-        <a
-          href={href}
-          className={darkButton}
-          {...(pkg.paymentUrl
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
-        >
-          {pkg.paymentUrl ? "Get the Starter Package" : "Book Your Package"}
-        </a>
+        {pkg.paymentUrl ? (
+          <>
+            <BuyPackageButton
+              href={pkg.paymentUrl}
+              value={pkg.price}
+              className={darkButton}
+            >
+              Get the Starter Package
+            </BuyPackageButton>
+            <p className="mt-4 text-xs text-black/50">
+              Secure checkout by Stripe
+            </p>
+          </>
+        ) : (
+          <a href={bookHref} className={darkButton}>
+            Book Your Package
+          </a>
+        )}
       </div>
     </div>
   );

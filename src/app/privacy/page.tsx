@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "How Mowj Music Academy collects, uses and protects your information.",
 };
 
-const EFFECTIVE_DATE = "October 21, 2026";
+const EFFECTIVE_DATE = "November 30, 2026";
 
 const sectionTitle =
   "mt-12 font-display text-2xl font-extrabold uppercase tracking-wide";
@@ -43,6 +43,13 @@ export default function Privacy() {
             arrive from an ad, we also record which campaign and ad led you to
             the form.
           </p>
+          <p>
+            When you buy lessons, payment is handled by Stripe. Stripe
+            collects your payment details, name, email, phone number and any
+            booking details you enter at checkout. We receive your contact and
+            booking details and a record of the payment, but never your full
+            card number.
+          </p>
 
           <h2 className={sectionTitle}>Information Collected Automatically</h2>
           <p>
@@ -50,7 +57,7 @@ export default function Privacy() {
             understand how the site is used and to measure and improve our
             advertising. These tools may collect your IP address, browser and
             device type, pages viewed, referring site, and actions such as
-            submitting a form. We use:
+            submitting a form or completing a purchase. We use:
           </p>
           <ul>
             <li>
@@ -76,7 +83,8 @@ export default function Privacy() {
           <p>
             We do not sell your personal information. We share it only with
             service providers that help us run the site and our business:
-            Formspree (which delivers form submissions to us), Vercel (which
+            Formspree (which delivers form submissions to us), Stripe (which
+            processes payments), Vercel (which
             hosts the site), Google and Meta (for the analytics and
             advertising described above). We may also disclose information if
             required by law.

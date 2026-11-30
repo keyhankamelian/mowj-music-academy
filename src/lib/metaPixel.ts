@@ -25,3 +25,20 @@ export function reportMetaLead() {
   if (typeof window === "undefined" || !window.fbq) return;
   window.fbq("track", "Lead");
 }
+
+/** Someone clicked through to checkout (Stripe). */
+export function reportMetaInitiateCheckout(value: number) {
+  if (typeof window === "undefined" || !window.fbq) return;
+  window.fbq("track", "InitiateCheckout", { value, currency: "USD" });
+}
+
+/** A completed payment. eventID lets Meta drop duplicates. */
+export function reportMetaPurchase(value: number, eventId: string) {
+  if (typeof window === "undefined" || !window.fbq) return;
+  window.fbq(
+    "track",
+    "Purchase",
+    { value, currency: "USD" },
+    { eventID: eventId },
+  );
+}

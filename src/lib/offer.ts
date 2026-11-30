@@ -29,7 +29,7 @@ const STARTER_PACKAGE: StarterPackage = {
   deadline: "December 31",
   guarantee:
     "If your first lesson isn’t the right fit, we’ll refund the other 3.",
-  paymentUrl: "",
+  paymentUrl: "https://buy.stripe.com/dRm00i0YC9wmfFWeIhaZi00",
   endsAt: new Date("2027-01-01T00:00:00-08:00"),
 };
 

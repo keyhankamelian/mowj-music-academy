@@ -42,3 +42,16 @@ export function reportContactFormConversion() {
     send_to: `${GOOGLE_ADS_CONVERSION_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`,
   });
 }
+
+/**
+ * A completed payment, as a Google Analytics "purchase" event. It can be
+ * imported into Google Ads as a conversion (Goals → Conversions → Import).
+ */
+export function reportPurchase(value: number, transactionId: string) {
+  if (typeof window === "undefined" || !window.gtag) return;
+  window.gtag("event", "purchase", {
+    transaction_id: transactionId,
+    value,
+    currency: "USD",
+  });
+}
