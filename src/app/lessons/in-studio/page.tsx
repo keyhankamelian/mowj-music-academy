@@ -32,8 +32,6 @@ export default function InStudioLessons() {
         },
       ]}
       format="in-studio"
-      lessonFormat="In-Studio (Echo Park)"
-      bookText="Fill out the form and we’ll reach out within a day to set your weekly lesson time at the Echo Park studio."
     />
   );
 }

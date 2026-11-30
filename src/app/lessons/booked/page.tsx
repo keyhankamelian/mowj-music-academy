@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import PurchaseTracker from "@/components/PurchaseTracker";
 
 // Stripe redirects here after a Starter Package payment, with
-// ?session_id={CHECKOUT_SESSION_ID} in the URL.
+// ?session_id={CHECKOUT_SESSION_ID}&pkg=<minutes> in the URL.
 export const metadata: Metadata = {
   title: "You're Booked | Mowj Music Academy",
   description: "Your Starter Package is confirmed.",
@@ -31,7 +31,7 @@ const steps = [
 export default function Booked() {
   return (
     <>
-      <PurchaseTracker value={PACKAGE_VALUE} />
+      <PurchaseTracker defaultValue={PACKAGE_VALUE} />
       <Hero>
         <p className="text-sm font-bold uppercase tracking-[0.3em] text-white/80 sm:text-base">
           Payment Confirmed

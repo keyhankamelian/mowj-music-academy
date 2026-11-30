@@ -1,5 +1,5 @@
-import BuyPackageButton from "@/components/BuyPackageButton";
-import { starterPackageOption, type StarterPackage } from "@/lib/offer";
+import StarterPackages from "@/components/sections/StarterPackages";
+import type { StarterPackage } from "@/lib/offer";
 
 export type LessonFormat = "in-studio" | "online";
 
@@ -27,104 +27,30 @@ export const rates: {
   { minutes: 60, length: "60 Minute Lesson", prices: { "in-studio": 130 } },
 ];
 
-/** Lesson options as "30 Minute Lesson ($80)" for the lead form. */
-export function lessonLengthOptions(
-  format: LessonFormat,
-  pkg?: StarterPackage | null,
-) {
-  const lengths = rates
-    .filter((rate) => rate.prices[format] !== undefined)
-    .map((rate) => `${rate.length} ($${rate.prices[format]})`);
-  return pkg ? [starterPackageOption(pkg), ...lengths] : lengths;
-}
-
 const priceClass =
   "font-display text-[1.375rem] font-semibold text-black/75 sm:text-[1.6rem]";
 const labelClass =
   "text-xs font-semibold uppercase tracking-[0.2em] text-black/60 sm:text-[13px]";
 const itemTitleClass =
   "font-display text-xl font-extrabold uppercase tracking-wide sm:text-2xl";
-const darkButton =
-  "inline-flex items-center justify-center rounded-full bg-neutral-800 px-12 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-black";
-
-/** Highlighted Starter Package card with its buy button. */
-export function StarterPackageCard({
-  pkg,
-  bookHref = "#book",
-}: {
-  pkg: StarterPackage;
-  /** Where Book goes while there's no payment link. */
-  bookHref?: string;
-}) {
-  return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-black/15 px-6 py-10 sm:px-10">
-      <p className="text-xs font-bold uppercase tracking-[0.25em] text-black/60 sm:text-[13px]">
-        New Students &middot; Online or In-Studio
-      </p>
-      <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
-        {pkg.name}
-      </h2>
-      <p className="mt-3 text-base text-black/75 sm:text-lg">
-        {pkg.lessons} weekly {pkg.minutes}-minute private lessons
-      </p>
-      <div className="mt-6 flex items-baseline justify-center gap-3">
-        <s className="font-display text-xl font-semibold text-black/40 sm:text-2xl">
-          ${pkg.regularPrice}
-        </s>
-        <span className="font-display text-4xl font-bold text-black sm:text-5xl">
-          ${pkg.price}
-        </span>
-      </div>
-      <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-black/60">
-        Save ${pkg.regularPrice - pkg.price} &middot; Enroll by {pkg.deadline}
-      </p>
-      <p className="mx-auto mt-6 max-w-sm text-[15px] leading-relaxed text-black/75 sm:text-base">
-        {pkg.guarantee}
-      </p>
-      <div className="mt-8">
-        {pkg.paymentUrl ? (
-          <>
-            <BuyPackageButton
-              href={pkg.paymentUrl}
-              value={pkg.price}
-              className={darkButton}
-            >
-              Get the Starter Package
-            </BuyPackageButton>
-            <p className="mt-4 text-xs text-black/50">
-              Secure checkout by Stripe
-            </p>
-          </>
-        ) : (
-          <a href={bookHref} className={darkButton}>
-            Book Your Package
-          </a>
-        )}
-      </div>
-    </div>
-  );
-}
 
 export default function LessonRates({
   format,
-  starterPackage,
-  bookHref,
+  starterPackages = [],
 }: {
   /** Show one format's rates (landing pages). Omit to show both. */
   format?: LessonFormat;
-  /** New-student package shown above the rates, while it's offered. */
-  starterPackage?: StarterPackage | null;
-  /** Where the package's Book button goes on pages without a form. */
-  bookHref?: string;
+  /** New-student packages shown above the rates, while they're offered. */
+  starterPackages?: StarterPackage[];
 }) {
   const formats: LessonFormat[] = format ? [format] : ["in-studio", "online"];
 
   return (
     <section className="bg-white text-black">
       <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-24">
-        {starterPackage && (
-          <div id="package" className="mb-20 scroll-mt-6 md:mb-28">
-            <StarterPackageCard pkg={starterPackage} bookHref={bookHref} />
+        {starterPackages.length > 0 && (
+          <div className="mb-20 md:mb-28">
+            <StarterPackages packages={starterPackages} />
           </div>
         )}
 

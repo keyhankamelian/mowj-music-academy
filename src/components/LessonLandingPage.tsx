@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
-import ContactForm from "@/components/ContactForm";
-import LessonRates, {
-  lessonLengthOptions,
-  type LessonFormat,
-} from "@/components/sections/LessonRates";
+import LessonRates, { type LessonFormat } from "@/components/sections/LessonRates";
 import Media from "@/components/sections/Media";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import Testimonials from "@/components/sections/Testimonials";
 import WhyMowj from "@/components/sections/WhyMowj";
-import { activeStarterPackage } from "@/lib/offer";
+import {
+  activeStarterPackages,
+  STARTER_OFFER,
+  starterOfferHeadline,
+} from "@/lib/offer";
 
 /**
- * Ad landing page (/lessons/*): pricing up front and the lead form inline, so
- * visitors never have to leave the page to sign up.
+ * Ad landing page (/lessons/*). Leads with the Starter Packages, which are
+ * bought directly through Stripe; questions go to the contact page.
  */
 type LessonLandingPageProps = {
   eyebrow: string;
@@ -23,11 +24,8 @@ type LessonLandingPageProps = {
   highlights: { title: string; text: string }[];
   /** Optional section shown between Why Mowj and the rates. */
   details?: ReactNode;
-  /** Which format's rates and lesson lengths to show. */
+  /** Which format's rates to show. */
   format: LessonFormat;
-  /** Saved with each lead, e.g. "In-Studio (Echo Park)". */
-  lessonFormat: string;
-  bookText: string;
 };
 
 const darkButton =
@@ -40,11 +38,13 @@ export default function LessonLandingPage({
   highlights,
   details,
   format,
-  lessonFormat,
-  bookText,
 }: LessonLandingPageProps) {
-  // Pages using this template set `revalidate`, so the package ends on time.
-  const pkg = activeStarterPackage();
+  // Pages using this template set `revalidate`, so the offer ends on time.
+  const packages = activeStarterPackages();
+  const cta = packages.length
+    ? { href: "#package", label: "Get Started" }
+    : { href: "/contact", label: "Get In Touch" };
+
   return (
     <>
       <Hero>
@@ -58,19 +58,19 @@ export default function LessonLandingPage({
           {intro}
         </p>
         <p className="mt-10 font-display text-xl font-bold sm:text-2xl">
-          {pkg
-            ? `${pkg.name} \u00b7 ${pkg.lessons} Lessons for $${pkg.price}`
-            : "Now Enrolling \u00b7 Limited Spots"}
+          {packages.length
+            ? starterOfferHeadline(packages)
+            : "Now Enrolling · Limited Spots"}
         </p>
-        {pkg && (
+        {packages.length > 0 && (
           <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
-            Through {pkg.deadline}
+            Through {STARTER_OFFER.deadline}
           </p>
         )}
         <div className="mt-12">
-          <a href={pkg ? "#package" : "#book"} className="pill-btn">
-            {pkg ? "See the Starter Package" : "Book Your Lessons"}
-          </a>
+          <Link href={cta.href} className="pill-btn">
+            {cta.label}
+          </Link>
         </div>
       </Hero>
 
@@ -102,39 +102,20 @@ export default function LessonLandingPage({
       {details && <Reveal>{details}</Reveal>}
 
       <Reveal>
-        <LessonRates format={format} starterPackage={pkg} />
+        <LessonRates format={format} starterPackages={packages} />
       </Reveal>
-
-      <section id="book" className="scroll-mt-6 bg-white text-black">
-        <div className="mx-auto max-w-2xl px-6 py-16 md:py-24">
-          <div className="text-center">
-            <h2 className="section-title font-display font-extrabold uppercase tracking-tight">
-              Book Your Lessons
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-black/80 sm:text-lg">
-              {bookText}
-            </p>
-          </div>
-          <div className="mt-12">
-            <ContactForm
-              lessonFormat={lessonFormat}
-              lessonLengths={lessonLengthOptions(format, pkg)}
-            />
-          </div>
-        </div>
-      </section>
 
       <Reveal>
         <Testimonials />
       </Reveal>
 
-      {/* For visitors who keep scrolling to hear more before signing up. */}
+      {/* For visitors who keep scrolling to hear more before buying. */}
       <Reveal>
         <Media />
         <div className="bg-white pb-20 text-center md:pb-28">
-          <a href={pkg ? "#package" : "#book"} className={darkButton}>
-            {pkg ? "See the Starter Package" : "Book Your Lessons"}
-          </a>
+          <Link href={cta.href} className={darkButton}>
+            {cta.label}
+          </Link>
         </div>
       </Reveal>
     </>

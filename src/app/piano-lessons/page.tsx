@@ -8,7 +8,11 @@ import OnlineLessons from "@/components/sections/OnlineLessons";
 import LessonRates from "@/components/sections/LessonRates";
 import Testimonials from "@/components/sections/Testimonials";
 import Media from "@/components/sections/Media";
-import { activeStarterPackage } from "@/lib/offer";
+import {
+  activeStarterPackages,
+  STARTER_OFFER,
+  starterOfferHeadline,
+} from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Piano Lessons | Mowj Music Academy",
@@ -20,6 +24,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default function PianoLessons() {
+  const packages = activeStarterPackages();
   return (
     <>
       <Hero>
@@ -46,13 +51,27 @@ export default function PianoLessons() {
         </div>
 
         <div className="mt-12 space-y-2 font-display text-xl font-bold sm:text-2xl">
-          <p>Fall 2026 Enrollment Open</p>
-          <p>Limited Spots Available</p>
+          {packages.length ? (
+            <>
+              <p>{starterOfferHeadline(packages)}</p>
+              <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
+                Through {STARTER_OFFER.deadline}
+              </p>
+            </>
+          ) : (
+            <>
+              <p>Now Enrolling</p>
+              <p>Limited Spots Available</p>
+            </>
+          )}
         </div>
 
         <div className="mt-12">
-          <Link href="/contact" className="pill-btn">
-            Get In Touch
+          <Link
+            href={packages.length ? "#package" : "/contact"}
+            className="pill-btn"
+          >
+            {packages.length ? "Get Started" : "Get In Touch"}
           </Link>
         </div>
       </Hero>
@@ -68,10 +87,7 @@ export default function PianoLessons() {
         <OnlineLessons />
       </Reveal>
       <Reveal>
-        <LessonRates
-          starterPackage={activeStarterPackage()}
-          bookHref="/contact"
-        />
+        <LessonRates starterPackages={packages} />
       </Reveal>
       <Reveal>
         <Testimonials />

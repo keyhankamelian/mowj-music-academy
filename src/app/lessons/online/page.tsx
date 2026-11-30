@@ -35,8 +35,6 @@ export default function OnlineLessonsPage() {
       ]}
       details={<OnlineLessons />}
       format="online"
-      lessonFormat="Online"
-      bookText="Fill out the form and we’ll reach out within a day to set your weekly lesson time and get you started online."
     />
   );
 }
