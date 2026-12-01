@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
-import { starterPackageByMinutes } from "@/lib/offer";
+import { giftOptionByKey } from "@/lib/offer";
 
 const inputClass =
   "mt-2 block w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-base text-black outline-none focus:border-black/60";
@@ -18,7 +18,7 @@ export default function GiftCard() {
   const [from, setFrom] = useState("");
   const [message, setMessage] = useState("");
   const [code, setCode] = useState<string | null>(null);
-  const [minutes, setMinutes] = useState<number | null>(null);
+  const [giftKey, setGiftKey] = useState<string | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -27,14 +27,15 @@ export default function GiftCard() {
       const tail = session.slice(-8).toUpperCase();
       setCode(`MOWJ-${tail.slice(0, 4)}-${tail.slice(4)}`);
     }
-    const pkg = starterPackageByMinutes(Number(params.get("pkg")));
-    if (pkg) setMinutes(pkg.minutes);
+    setGiftKey(params.get("pkg"));
   }, []);
 
-  const pkg = minutes ? starterPackageByMinutes(minutes) : undefined;
-  const lessonLine = pkg
-    ? `${pkg.lessons} Private ${pkg.minutes}-Minute Piano Lessons`
-    : "4 Private Piano Lessons";
+  const gift = giftOptionByKey(giftKey);
+  const lessonLine = !gift
+    ? "Private Piano Lessons"
+    : gift.lessons === 1
+      ? `A Private ${gift.minutes}-Minute Piano Lesson`
+      : `${gift.lessons} Private ${gift.minutes}-Minute Piano Lessons`;
 
   return (
     <div className="mx-auto grid max-w-5xl items-start gap-12 px-6 py-16 md:grid-cols-[1fr_1.3fr] md:py-24 print:block print:p-0">

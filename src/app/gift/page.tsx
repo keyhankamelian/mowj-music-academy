@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import BuyPackageButton from "@/components/BuyPackageButton";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import Testimonials from "@/components/sections/Testimonials";
-import { activeGiftPackages, STARTER_OFFER } from "@/lib/offer";
+import { activeGiftOptions, STARTER_OFFER } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Gift Piano Lessons | Mowj Music Academy",
@@ -22,7 +22,7 @@ const darkButton =
 const steps = [
   {
     title: "Choose a gift",
-    text: "Pick 4 lessons of 30 or 45 minutes and check out securely.",
+    text: "Pick a single lesson or a 4-lesson package and check out securely.",
   },
   {
     title: "Print the gift card",
@@ -38,11 +38,11 @@ const details = [
   "For pianists and composers of all ages and levels, from first-time beginners to returning players.",
   "Lessons can be online anywhere in the US & Canada, or in-studio in Echo Park, Los Angeles.",
   "Gift cards don’t expire.",
-  `${STARTER_OFFER.guarantee.replace("we’ll refund the other 3", "we’ll refund the other 3 lessons to you")}`,
+  "For packages: if the first lesson isn’t the right fit, we’ll refund the other 3 lessons to you.",
 ];
 
 export default function GiftPage() {
-  const packages = activeGiftPackages();
+  const packages = activeGiftOptions();
   const fromPrice = packages.length
     ? Math.min(...packages.map((pkg) => pkg.price))
     : null;
@@ -63,7 +63,7 @@ export default function GiftPage() {
         {fromPrice !== null && (
           <>
             <p className="mt-10 font-display text-xl font-bold sm:text-2xl">
-              4 Private Lessons From ${fromPrice}
+              Gift Lessons From ${fromPrice}
             </p>
             <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
               Through {STARTER_OFFER.deadline}
@@ -83,37 +83,50 @@ export default function GiftPage() {
       <section id="gift" className="scroll-mt-6 bg-white text-black">
         <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-24">
           <h2 className="section-title font-display font-extrabold uppercase tracking-tight">
-            Gift Packages
+            Choose a Gift
           </h2>
 
           {packages.length ? (
             <ul
               className={`arpeggio mx-auto mt-12 grid gap-6 ${
-                packages.length > 1 ? "max-w-3xl sm:grid-cols-2" : "max-w-md"
+                packages.length > 2
+                  ? "max-w-5xl md:grid-cols-3"
+                  : packages.length > 1
+                    ? "max-w-3xl sm:grid-cols-2"
+                    : "max-w-md"
               }`}
             >
               {packages.map((pkg) => (
                 <li
-                  key={pkg.minutes}
-                  className="rounded-3xl border border-black/15 px-6 py-10"
+                  key={pkg.key}
+                  className="flex flex-col rounded-3xl border border-black/15 px-6 py-10"
                 >
                   <div className="font-display text-xl font-extrabold uppercase tracking-wide sm:text-2xl">
-                    {pkg.lessons} &times; {pkg.minutes} Minutes
+                    {pkg.lessons === 1
+                      ? "A Single Lesson"
+                      : `${pkg.lessons} \u00d7 ${pkg.minutes} Minutes`}
                   </div>
                   <p className="mt-2 text-[15px] text-black/70">
-                    {pkg.lessons} weekly {pkg.minutes}-minute private lessons
+                    {pkg.lessons === 1
+                      ? `One ${pkg.minutes}-minute private lesson`
+                      : `${pkg.lessons} weekly ${pkg.minutes}-minute private lessons`}
                   </p>
                   <div className="mt-5 flex items-baseline justify-center gap-3">
-                    <s className="font-display text-xl font-semibold text-black/40">
-                      ${pkg.regularPrice}
-                    </s>
+                    {pkg.regularPrice && (
+                      <s className="font-display text-xl font-semibold text-black/40">
+                        ${pkg.regularPrice}
+                      </s>
+                    )}
                     <span className="font-display text-4xl font-bold text-black sm:text-5xl">
                       ${pkg.price}
                     </span>
                   </div>
-                  <div className="mt-8">
+                  {pkg.note && (
+                    <p className="mt-3 text-sm text-black/70">{pkg.note}</p>
+                  )}
+                  <div className="mt-auto pt-8">
                     <BuyPackageButton
-                      href={pkg.giftPaymentUrl}
+                      href={pkg.paymentUrl}
                       value={pkg.price}
                       className={darkButton}
                     >

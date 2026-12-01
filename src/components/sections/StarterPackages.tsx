@@ -108,6 +108,13 @@ export default function StarterPackages({
         </Link>
         .
       </p>
+      <p className="mt-2 text-[15px] text-black/70">
+        Buying for someone else?{" "}
+        <Link href="/gift" className="underline underline-offset-4">
+          Give lessons as a gift
+        </Link>
+        .
+      </p>
     </div>
   );
 }

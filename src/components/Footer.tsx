@@ -6,6 +6,7 @@ import GetInTouchButton from "./GetInTouchButton";
 const footerNav = [
   { href: "/", label: "Home" },
   { href: "/piano-lessons", label: "Piano Lessons" },
+  { href: "/gift", label: "Gift Lessons" },
   { href: "/contact", label: "Contact" },
   { href: "/policies", label: "Studio Policies" },
 ];
