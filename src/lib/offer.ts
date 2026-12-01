@@ -30,7 +30,7 @@ const PACKAGES: StarterPackage[] = [
     minutes: 30,
     price: 250,
     regularPrice: 320,
-    paymentUrl: "",
+    paymentUrl: "https://buy.stripe.com/3cI00idLo4c2fFW7fPaZi01",
   },
   {
     lessons: 4,
