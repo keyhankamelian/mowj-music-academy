@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import Hero from "@/components/Hero";
+import ScrollLink from "@/components/ScrollLink";
 import Reveal from "@/components/Reveal";
 import LessonRates, { type LessonFormat } from "@/components/sections/LessonRates";
 import Media from "@/components/sections/Media";
@@ -68,9 +68,9 @@ export default function LessonLandingPage({
           </p>
         )}
         <div className="mt-12">
-          <Link href={cta.href} className="pill-btn">
+          <ScrollLink href={cta.href} className="pill-btn">
             {cta.label}
-          </Link>
+          </ScrollLink>
         </div>
       </Hero>
 
@@ -113,9 +113,9 @@ export default function LessonLandingPage({
       <Reveal>
         <Media />
         <div className="bg-white pb-20 text-center md:pb-28">
-          <Link href={cta.href} className={darkButton}>
+          <ScrollLink href={cta.href} className={darkButton}>
             {cta.label}
-          </Link>
+          </ScrollLink>
         </div>
       </Reveal>
     </>

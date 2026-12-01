@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
+import ScrollLink from "@/components/ScrollLink";
 import Reveal from "@/components/Reveal";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import WhyMowj from "@/components/sections/WhyMowj";
@@ -67,12 +67,12 @@ export default function PianoLessons() {
         </div>
 
         <div className="mt-12">
-          <Link
+          <ScrollLink
             href={packages.length ? "#package" : "/contact"}
             className="pill-btn"
           >
             {packages.length ? "Get Started" : "Get In Touch"}
-          </Link>
+          </ScrollLink>
         </div>
       </Hero>
 

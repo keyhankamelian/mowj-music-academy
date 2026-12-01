@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -8,16 +8,18 @@ import MetaPixelPageView from "@/components/MetaPixelPageView";
 import { GTM_ID, GOOGLE_TAG_ID } from "@/lib/gtag";
 import { META_PIXEL_ID } from "@/lib/metaPixel";
 
-const heading = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+// Fonts are self-hosted (latin variable files from Google Fonts, OFL) so
+// builds never depend on downloading them from Google.
+const heading = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "500 700",
   variable: "--font-heading",
   display: "swap",
 });
 
-const body = Nunito_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const body = localFont({
+  src: "./fonts/nunito-sans-latin.woff2",
+  weight: "400 700",
   variable: "--font-body",
   display: "swap",
 });

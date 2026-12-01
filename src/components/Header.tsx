@@ -39,6 +39,16 @@ export default function Header() {
               </Link>
             );
           })}
+          <Link
+            href="/gift"
+            className={`rounded-full border px-3.5 py-1 transition-colors sm:px-4 ${
+              pathname.startsWith("/gift")
+                ? "border-white bg-white text-black"
+                : "border-white/70 text-white hover:bg-white hover:text-black"
+            }`}
+          >
+            gifts
+          </Link>
         </nav>
       </div>
     </header>

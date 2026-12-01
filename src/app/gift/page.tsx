@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import ScrollLink from "@/components/ScrollLink";
 import Reveal from "@/components/Reveal";
 import BuyPackageButton from "@/components/BuyPackageButton";
 import MeetInstructor from "@/components/sections/MeetInstructor";
@@ -71,12 +72,12 @@ export default function GiftPage() {
           </>
         )}
         <div className="mt-12">
-          <Link
+          <ScrollLink
             href={packages.length ? "#gift" : "/contact"}
             className="pill-btn"
           >
             {packages.length ? "Choose a Gift" : "Get In Touch"}
-          </Link>
+          </ScrollLink>
         </div>
       </Hero>
 
