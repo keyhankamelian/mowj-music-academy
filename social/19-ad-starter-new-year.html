@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mowj — Ad: Starter Package, New Year</title>
+<script>
+  if (location.hash === "#story") document.documentElement.classList.add("story");
+  window.FORMAT = new URLSearchParams(location.search).get("f") === "studio" ? "studio" : "online";
+</script>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 96px 90px 84px; }
+  .logo { height: 96px; }
+  .spacer { flex: 1; }
+  .eyebrow { font-size: 22px; color: rgba(255,255,255,.7); }
+  .title { font-size: 124px; line-height: 1.02; margin-top: 34px; }
+  .title .dim { color: rgba(255,255,255,.6); }
+  .rule { margin-top: 48px; }
+  .tag { margin-top: 44px; font-size: 30px; line-height: 1.45; color: rgba(255,255,255,.86); max-width: 820px; text-wrap: balance; }
+  .tag b { color: #fff; }
+  .pill { margin-top: 44px; }
+  .limited { margin-top: 24px; font-size: 34px; font-style: italic; font-weight: 500; opacity: 0.88; }
+  .story .content { padding-top: 280px; padding-bottom: 440px; }
+</style>
+</head>
+<body>
+  <div class="post hero-gradient">
+    <div class="content">
+      <img class="logo" src="assets/logo-white.webp" alt="" />
+      <div class="spacer"></div>
+      <p class="eyebrow" id="eyebrow">Online Lessons &nbsp;·&nbsp; US &amp; Canada</p>
+      <h1 class="title"><span class="dim">This is the year</span><br />you learn<br />to play.</h1>
+      <div class="rule"></div>
+      <p class="tag">Start with 4 private lessons from <b>$270</b>, for pianists and composers of all levels. Enroll by <b>December 31</b> and start whenever you&rsquo;re ready in January.</p>
+      <div class="spacer"></div>
+      <span class="pill light">Get Started</span>
+      <p class="limited serif">Starter Package &nbsp;·&nbsp; Save up to $70</p>
+    </div>
+  </div>
+  <script>
+    if (window.FORMAT === "studio") {
+      document.getElementById("eyebrow").innerHTML = "In-Studio &nbsp;·&nbsp; Echo Park, LA";
+    }
+  </script>
+</body>
+</html>

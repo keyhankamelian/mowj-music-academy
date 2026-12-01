@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mowj — Ad: Starter Package</title>
+<script>
+  if (location.hash === "#story") document.documentElement.classList.add("story");
+  // ?f=online or ?f=studio picks the version.
+  window.FORMAT = new URLSearchParams(location.search).get("f") === "studio" ? "studio" : "online";
+</script>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .photo { opacity: 0.4; object-position: 50% 45%; filter: blur(2px); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.45) 35%, rgba(0,0,0,.6) 65%, rgba(0,0,0,.92) 100%); }
+  .content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 96px 80px 84px; }
+  .logo { height: 96px; }
+  .spacer { flex: 1; }
+  .eyebrow { font-size: 22px; color: rgba(255,255,255,.75); }
+  .title { font-size: 116px; margin-top: 28px; }
+  .sub { margin-top: 18px; font-size: 40px; font-style: italic; font-weight: 500; color: rgba(255,255,255,.85); }
+  .cards { margin-top: 48px; display: flex; gap: 28px; justify-content: center; }
+  .card { width: 400px; border: 2px solid rgba(255,255,255,.28); border-radius: 28px; padding: 30px 20px 28px; background: rgba(0,0,0,.25); }
+  .card.feat { border-color: rgba(255,255,255,.75); }
+  .card .len { font-size: 22px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  .card .row { margin-top: 14px; display: flex; align-items: baseline; justify-content: center; gap: 14px; }
+  .card s { font-size: 40px; font-weight: 600; color: rgba(255,255,255,.45); }
+  .card .now { font-size: 96px; font-weight: 700; line-height: 1; }
+  .card .save { margin-top: 10px; font-size: 20px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+  .tag { margin-top: 40px; font-size: 28px; line-height: 1.45; color: rgba(255,255,255,.88); max-width: 820px; text-wrap: balance; }
+  .pill { margin-top: 40px; }
+  .limited { margin-top: 24px; font-size: 34px; font-style: italic; font-weight: 500; opacity: 0.9; }
+  .story .content { padding-top: 280px; padding-bottom: 440px; }
+</style>
+</head>
+<body>
+  <div class="post">
+    <img class="photo" id="photo" src="assets/keys.jpg" alt="" />
+    <div class="shade"></div>
+    <div class="content">
+      <img class="logo" src="assets/logo-white.webp" alt="" />
+      <div class="spacer"></div>
+      <p class="eyebrow" id="eyebrow">Online Lessons &nbsp;·&nbsp; US &amp; Canada</p>
+      <h1 class="title">Starter Package</h1>
+      <p class="sub serif">4 private lessons. Save up to $70.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="len">4 × 30 Min</div>
+          <div class="row serif"><s>$320</s><span class="now">$270</span></div>
+          <div class="save">Save $50</div>
+        </div>
+        <div class="card feat">
+          <div class="len">4 × 45 Min</div>
+          <div class="row serif"><s>$420</s><span class="now">$350</span></div>
+          <div class="save">Save $70</div>
+        </div>
+      </div>
+      <p class="tag">If your first lesson isn&rsquo;t the right fit, we&rsquo;ll refund the other 3.</p>
+      <div class="spacer"></div>
+      <span class="pill light">Get Started</span>
+      <p class="limited serif">Enroll by December 31</p>
+    </div>
+  </div>
+  <script>
+    if (window.FORMAT === "studio") {
+      document.getElementById("eyebrow").innerHTML = "In-Studio &nbsp;·&nbsp; Echo Park, LA";
+      document.getElementById("photo").src = "assets/studio.jpg";
+    }
+  </script>
+</body>
+</html>

@@ -193,6 +193,63 @@ Add these to the online ad set next to Ad 2 (`03-ad-online`), with the 9:16 vers
 
 ---
 
+## Starter Package — through December 31 (current)
+
+Self-purchase: 4 × 30 min $270 (reg. $320) or 4 × 45 min $350 (reg. $420), online or in-studio, bought directly through Stripe on the landing page. First-lesson guarantee: if it isn't the right fit, the other 3 lessons are refunded. Ends on the site at midnight PT on December 31.
+
+**Campaigns:** keep the two existing campaigns, swap their ads for these.
+- Online → `https://www.mowjmusicacademy.com/lessons/online`
+- In-studio → `https://www.mowjmusicacademy.com/lessons/in-studio`
+- URL parameters: `utm_source=meta&utm_medium=paid_social&utm_campaign=starter_online|starter_instudio&utm_content={{ad.name}}`
+- Conversion event: **InitiateCheckout** until ~10–15 purchases, then **Purchase**.
+- Pause the launch-offer ads (12, 13) and anything that says "regularly $80" or a $60 price.
+
+### Ad 16 — "Starter Package" · `export/18-ad-starter-package-online.png` / `-instudio.png`
+- **Primary text:** Start piano the right way: 4 private lessons, built around your goals and the music you love. Choose 30 or 45 minutes and save up to $70. If your first lesson isn't the right fit, we'll refund the other 3.
+  For pianists and composers of all ages and levels. Enroll by December 31.
+- **Headline:** 4 Private Lessons From $270
+- **Description:** Save up to $70 · Ends Dec 31
+- **CTA button:** Book Now
+- **Ad name:** `starter-package`
+
+### Ad 17 — "This is the year you learn to play." · `export/19-ad-starter-new-year-online.png` / `-instudio.png`
+- **Primary text:** If learning piano is on your list for next year, start now. Enroll in a Starter Package by December 31, 4 private lessons from $270, and begin whenever you're ready in January.
+  One-on-one lessons for pianists and composers of all levels. If your first lesson isn't the right fit, we'll refund the other 3.
+- **Headline:** Start the New Year at the Piano
+- **Description:** 4 lessons from $270 · Enroll by Dec 31
+- **CTA button:** Book Now
+- **Ad name:** `starter-new-year`
+- Best from about December 20 onward.
+
+---
+
+## Gift campaign — through about December 22
+
+A separate campaign for people buying lessons for someone else.
+- **Campaign:** `Mowj | Gift | Holiday 2026`, Sales → Website, event **InitiateCheckout** (then Purchase), ~$20–30/day
+- **Audience:** US, ages 25–65, broad or interests like Gifts, Parenting, Piano, Classical music. Online lessons work anywhere, so the whole US is fair game.
+- **Website URL:** `https://www.mowjmusicacademy.com/gift`
+- **URL parameters:** `utm_source=meta&utm_medium=paid_social&utm_campaign=gift_holiday2026&utm_content={{ad.name}}`
+- Pause around December 22, when there's no time left to plan a gift.
+
+### Ad 18 — "Give the gift of music." · `export/20-ad-gift-music.png`
+- **Primary text:** Still looking for a meaningful gift? Give them private piano lessons, for a child, a partner, a parent, or the friend who's always wanted to play.
+  Online anywhere in the US & Canada or in-studio in Echo Park. Gift lessons from $105, and you can print a personalized gift card the moment you check out.
+- **Headline:** Give the Gift of Music
+- **Description:** Gift lessons from $105 · Printable card
+- **CTA button:** Shop Now
+- **Ad name:** `gift-music`
+
+### Ad 19 — "The gift they'll actually use." · `export/21-ad-gift-options.png`
+- **Primary text:** Skip another sweater. Give lessons they'll remember: a single private piano lesson for $105, or a month of weekly lessons from $270.
+  All ages and levels, online or in-studio. Print a gift card in minutes, and it never expires.
+- **Headline:** Piano Lessons as a Gift
+- **Description:** From $105 · Never expires
+- **CTA button:** Shop Now
+- **Ad name:** `gift-options`
+
+---
+
 ## Online launch offer — ends November 30
 
 Online lessons are $60 (30 min) and $85 (45 min) through November 30, regularly $80 / $105. Students who enroll by then keep the rate for as long as they stay enrolled. The website shows the offer until midnight PT on November 30, then switches back on its own.
