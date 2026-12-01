@@ -26,7 +26,7 @@ export default function OnlineLessonsPage() {
         },
         {
           title: "All Ages & Levels",
-          text: "From first-time beginners and young students to adults returning to the keys.",
+          text: "For pianists and composers of all levels, from first-time beginners and young students to adults returning to the keys.",
         },
         {
           title: "Live, Not Pre-Recorded",

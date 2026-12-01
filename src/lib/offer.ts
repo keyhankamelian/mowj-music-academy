@@ -11,6 +11,11 @@ export type StarterPackage = {
   regularPrice: number;
   /** Stripe Payment Link. A package without one isn't shown. */
   paymentUrl: string;
+  /**
+   * Stripe Payment Link for buying this package as a gift (redirects to
+   * /gift/card). A package without one isn't offered as a gift.
+   */
+  giftPaymentUrl: string;
   /** Highlighted as the most popular choice. */
   featured?: boolean;
 };
@@ -28,9 +33,10 @@ const PACKAGES: StarterPackage[] = [
   {
     lessons: 4,
     minutes: 30,
-    price: 250,
+    price: 270,
     regularPrice: 320,
     paymentUrl: "https://buy.stripe.com/3cI00idLo4c2fFW7fPaZi01",
+    giftPaymentUrl: "",
   },
   {
     lessons: 4,
@@ -38,6 +44,7 @@ const PACKAGES: StarterPackage[] = [
     price: 350,
     regularPrice: 420,
     paymentUrl: "https://buy.stripe.com/dRm00i0YC9wmfFWeIhaZi00",
+    giftPaymentUrl: "",
     featured: true,
   },
 ];
@@ -46,6 +53,17 @@ const PACKAGES: StarterPackage[] = [
 export function activeStarterPackages(now = new Date()): StarterPackage[] {
   if (now >= STARTER_OFFER.endsAt) return [];
   return PACKAGES.filter((pkg) => pkg.paymentUrl);
+}
+
+/** Packages that can be bought as a gift now (empty once the offer ends). */
+export function activeGiftPackages(now = new Date()): StarterPackage[] {
+  if (now >= STARTER_OFFER.endsAt) return [];
+  return PACKAGES.filter((pkg) => pkg.giftPaymentUrl);
+}
+
+/** The package with this lesson length, if any. */
+export function starterPackageByMinutes(minutes: number) {
+  return PACKAGES.find((pkg) => pkg.minutes === minutes);
 }
 
 /** Price of the package with this lesson length, for Purchase tracking. */

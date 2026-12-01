@@ -5,6 +5,27 @@ import { STARTER_OFFER, type StarterPackage } from "@/lib/offer";
 const darkButton =
   "inline-flex items-center justify-center rounded-full bg-neutral-800 px-10 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-black";
 
+/** "Just $20 more per lesson for 15 more minutes", next to a shorter package. */
+function UpgradeNote({
+  pkg,
+  packages,
+}: {
+  pkg: StarterPackage;
+  packages: StarterPackage[];
+}) {
+  const shorter = packages
+    .filter((p) => p.minutes < pkg.minutes && p.lessons === pkg.lessons)
+    .sort((a, b) => b.minutes - a.minutes)[0];
+  if (!shorter) return null;
+  const perLesson = (pkg.price - shorter.price) / pkg.lessons;
+  return (
+    <p className="mt-3 text-sm text-black/70">
+      Just ${perLesson} more per lesson for {pkg.minutes - shorter.minutes}{" "}
+      more minutes
+    </p>
+  );
+}
+
 /** The Starter Package cards, each with its own Stripe checkout button. */
 export default function StarterPackages({
   packages,
@@ -61,6 +82,7 @@ export default function StarterPackages({
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-black/60">
               Save ${pkg.regularPrice - pkg.price}
             </p>
+            {pkg.featured && <UpgradeNote pkg={pkg} packages={packages} />}
             <div className="mt-8">
               <BuyPackageButton
                 href={pkg.paymentUrl}
