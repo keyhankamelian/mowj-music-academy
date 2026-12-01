@@ -89,6 +89,22 @@ export default function Media() {
             </figcaption>
           </figure>
         </div>
+
+        <figure className="mx-auto mt-10 max-w-4xl">
+          <div className="overflow-hidden rounded-2xl">
+            <img
+              src="/media/carnegie-hall.jpg"
+              alt="Keyhan Kamelian at the piano accompanying Bella Dorian on stage at Carnegie Hall"
+              loading="lazy"
+              width={1600}
+              height={1066}
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-sm text-black/70">
+            With Bella Dorian &mdash; Carnegie Hall, 2017
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
