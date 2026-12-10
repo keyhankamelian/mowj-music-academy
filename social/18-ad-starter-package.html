@@ -54,7 +54,7 @@
           <div class="save">Save $70</div>
         </div>
       </div>
-      <p class="tag">If your first lesson isn&rsquo;t the right fit, we&rsquo;ll refund the other 3.</p>
+      <p class="tag" id="tag">Live, one-on-one lessons, shaped around you.</p>
       <div class="spacer"></div>
       <span class="pill light">Get Started</span>
       <p class="limited serif">Enroll by December 31</p>
@@ -64,6 +64,7 @@
     if (window.FORMAT === "studio") {
       document.getElementById("eyebrow").innerHTML = "In-Studio &nbsp;·&nbsp; Echo Park, LA";
       document.getElementById("photo").src = "assets/studio.jpg";
+      document.getElementById("tag").textContent = "Private lessons in Echo Park, shaped around you.";
     }
   </script>
 </body>

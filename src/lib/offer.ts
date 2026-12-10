@@ -25,7 +25,7 @@ export const STARTER_OFFER = {
   /** Last day to enroll, as shown on the site. */
   deadline: "December 31",
   guarantee:
-    "If your first lesson isn’t the right fit, we’ll refund the other 3.",
+    "Should your first lesson not feel right, the remaining three are refunded.",
   endsAt: new Date("2027-01-01T00:00:00-08:00"),
 };
 

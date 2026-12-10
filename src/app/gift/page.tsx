@@ -39,7 +39,7 @@ const details = [
   "For pianists and composers of all ages and levels, from first-time beginners to returning players.",
   "Lessons can be online anywhere in the US & Canada, or in-studio in Echo Park, Los Angeles.",
   "Gift cards don’t expire.",
-  "For packages: if the first lesson isn’t the right fit, we’ll refund the other 3 lessons to you.",
+  "Gift purchases are non-refundable.",
 ];
 
 export default function GiftPage() {

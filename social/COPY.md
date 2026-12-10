@@ -195,7 +195,7 @@ Add these to the online ad set next to Ad 2 (`03-ad-online`), with the 9:16 vers
 
 ## Starter Package — through December 31 (current)
 
-Self-purchase: 4 × 30 min $270 (reg. $320) or 4 × 45 min $350 (reg. $420), online or in-studio, bought directly through Stripe on the landing page. First-lesson guarantee: if it isn't the right fit, the other 3 lessons are refunded. Ends on the site at midnight PT on December 31.
+Self-purchase: 4 × 30 min $270 (reg. $320) or 4 × 45 min $350 (reg. $420), online or in-studio, bought directly through Stripe on the landing page. First-lesson guarantee: "Should your first lesson not feel right, the remaining three are refunded." (the first lesson is charged at the package rate). Ends on the site at midnight PT on December 31.
 
 **Campaigns:** keep the two existing campaigns, swap their ads for these.
 - Online → `https://www.mowjmusicacademy.com/lessons/online`
@@ -205,7 +205,7 @@ Self-purchase: 4 × 30 min $270 (reg. $320) or 4 × 45 min $350 (reg. $420), onl
 - Pause the launch-offer ads (12, 13) and anything that says "regularly $80" or a $60 price.
 
 ### Ad 16 — "Starter Package" · `export/18-ad-starter-package-online.png` / `-instudio.png`
-- **Primary text:** Start piano the right way: 4 private lessons, built around your goals and the music you love. Choose 30 or 45 minutes and save up to $70. If your first lesson isn't the right fit, we'll refund the other 3.
+- **Primary text:** Start piano the right way: 4 private lessons, built around your goals and the music you love. Choose 30 or 45 minutes and save up to $70. Should your first lesson not feel right, the remaining three are refunded.
   For pianists and composers of all ages and levels. Enroll by December 31.
 - **Headline:** 4 Private Lessons From $270
 - **Description:** Save up to $70 · Ends Dec 31
@@ -214,7 +214,7 @@ Self-purchase: 4 × 30 min $270 (reg. $320) or 4 × 45 min $350 (reg. $420), onl
 
 ### Ad 17 — "This is the year you learn to play." · `export/19-ad-starter-new-year-online.png` / `-instudio.png`
 - **Primary text:** If learning piano is on your list for next year, start now. Enroll in a Starter Package by December 31, 4 private lessons from $270, and begin whenever you're ready in January.
-  One-on-one lessons for pianists and composers of all levels. If your first lesson isn't the right fit, we'll refund the other 3.
+  One-on-one lessons for pianists and composers of all levels. Should your first lesson not feel right, the remaining three are refunded.
 - **Headline:** Start the New Year at the Piano
 - **Description:** 4 lessons from $270 · Enroll by Dec 31
 - **CTA button:** Book Now
