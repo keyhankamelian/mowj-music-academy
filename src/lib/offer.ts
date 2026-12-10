@@ -24,6 +24,8 @@ export const STARTER_OFFER = {
   name: "Starter Package",
   /** Last day to enroll, as shown on the site. */
   deadline: "December 31",
+  /** When lessons can begin, as shown on the site. */
+  starts: "Start now or in January",
   guarantee:
     "Should your first lesson not feel right, the remaining three are refunded.",
   endsAt: new Date("2027-01-01T00:00:00-08:00"),

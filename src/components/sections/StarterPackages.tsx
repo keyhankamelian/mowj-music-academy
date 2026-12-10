@@ -5,6 +5,21 @@ import { STARTER_OFFER, type StarterPackage } from "@/lib/offer";
 const darkButton =
   "inline-flex items-center justify-center rounded-full bg-neutral-800 px-10 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-black";
 
+const nextSteps = [
+  {
+    title: "Enroll",
+    text: `Choose your package and check out by ${STARTER_OFFER.deadline}.`,
+  },
+  {
+    title: "We’ll Reach Out",
+    text: "We’ll contact you within a day to schedule your first lesson.",
+  },
+  {
+    title: "Begin",
+    text: "Have your first lesson right away, or wait until January.",
+  },
+];
+
 /** The Starter Package cards, each with its own Stripe checkout button. */
 export default function StarterPackages({
   packages,
@@ -23,6 +38,11 @@ export default function StarterPackages({
       </h2>
       <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-black/60">
         Enroll by {STARTER_OFFER.deadline}
+        <br className="sm:hidden" />
+        <span aria-hidden="true" className="hidden px-2 sm:inline">
+          &middot;
+        </span>
+        {STARTER_OFFER.starts}
       </p>
 
       <ul
@@ -60,7 +80,8 @@ export default function StarterPackages({
             </div>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-black/60">
               Save ${pkg.regularPrice - pkg.price}
-            </p>            <div className="mt-8">
+            </p>
+            <div className="mt-8">
               <BuyPackageButton
                 href={pkg.paymentUrl}
                 value={pkg.price}
@@ -73,11 +94,31 @@ export default function StarterPackages({
         ))}
       </ul>
 
-      <p className="mx-auto mt-8 max-w-md text-[15px] leading-relaxed text-black/75 sm:text-base">
+      <p className="mt-6 text-xs text-black/50">Secure checkout by Stripe</p>
+
+      <h3 className="mt-14 font-display text-2xl font-extrabold uppercase tracking-wide sm:text-3xl">
+        How It Works
+      </h3>
+      <ol className="mx-auto mt-8 grid max-w-4xl gap-8 md:grid-cols-3">
+        {nextSteps.map((step, i) => (
+          <li key={step.title}>
+            <div className="font-display text-2xl font-bold text-black/40">
+              {i + 1}
+            </div>
+            <h4 className="mt-1 font-display text-lg font-extrabold uppercase tracking-wide">
+              {step.title}
+            </h4>
+            <p className="mx-auto mt-2 max-w-[16rem] text-[15px] leading-relaxed text-black/75">
+              {step.text}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <p className="mx-auto mt-14 max-w-md text-[15px] leading-relaxed text-black/75 sm:text-base">
         {STARTER_OFFER.guarantee} After your package, lessons continue
         month-to-month at the regular rate.
       </p>
-      <p className="mt-4 text-xs text-black/50">Secure checkout by Stripe</p>
       <p className="mt-6 text-[15px] text-black/70">
         Questions first?{" "}
         <Link href="/contact" className="underline underline-offset-4">

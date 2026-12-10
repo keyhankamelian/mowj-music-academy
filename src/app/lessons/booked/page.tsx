@@ -20,7 +20,7 @@ const steps = [
   },
   {
     title: "We’ll text you within a day",
-    text: "Keyhan will reach out from 310-694-7875 to set your weekly lesson day and time.",
+    text: "Keyhan will reach out from 310-694-7875 to set your weekly lesson day and time, starting now or in January.",
   },
   {
     title: "Your first lesson",

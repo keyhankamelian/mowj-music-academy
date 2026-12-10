@@ -64,7 +64,9 @@ export default function LessonLandingPage({
         </p>
         {packages.length > 0 && (
           <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
-            Through {STARTER_OFFER.deadline}
+            Enroll by {STARTER_OFFER.deadline}
+            <br />
+            {STARTER_OFFER.starts}
           </p>
         )}
         <div className="mt-12">

@@ -55,7 +55,9 @@ export default function PianoLessons() {
             <>
               <p>{starterOfferHeadline(packages)}</p>
               <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
-                Through {STARTER_OFFER.deadline}
+                Enroll by {STARTER_OFFER.deadline}
+                <br />
+                {STARTER_OFFER.starts}
               </p>
             </>
           ) : (
