@@ -35,6 +35,8 @@ export default function Home() {
             Enroll by {STARTER_OFFER.deadline}
             <br />
             {STARTER_OFFER.starts}
+            <br />
+            {STARTER_OFFER.availability}
           </p>
         </>
       ) : (

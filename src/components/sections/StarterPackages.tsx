@@ -44,6 +44,9 @@ export default function StarterPackages({
         </span>
         {STARTER_OFFER.starts}
       </p>
+      <p className="mt-2 font-display text-lg font-semibold italic text-black/70">
+        {STARTER_OFFER.availability}
+      </p>
 
       <ul
         className={`arpeggio mx-auto mt-10 grid gap-6 ${

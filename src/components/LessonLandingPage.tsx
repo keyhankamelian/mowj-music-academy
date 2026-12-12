@@ -67,6 +67,8 @@ export default function LessonLandingPage({
             Enroll by {STARTER_OFFER.deadline}
             <br />
             {STARTER_OFFER.starts}
+            <br />
+            {STARTER_OFFER.availability}
           </p>
         )}
         <div className="mt-12">

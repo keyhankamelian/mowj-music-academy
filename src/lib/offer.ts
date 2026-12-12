@@ -26,6 +26,7 @@ export const STARTER_OFFER = {
   deadline: "December 31",
   /** When lessons can begin, as shown on the site. */
   starts: "Start now or in January",
+  availability: "Limited spots available",
   guarantee:
     "Should your first lesson not feel right, the remaining three are refunded.",
   endsAt: new Date("2027-01-01T00:00:00-08:00"),

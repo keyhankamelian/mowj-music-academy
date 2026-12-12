@@ -58,6 +58,8 @@ export default function PianoLessons() {
                 Enroll by {STARTER_OFFER.deadline}
                 <br />
                 {STARTER_OFFER.starts}
+                <br />
+                {STARTER_OFFER.availability}
               </p>
             </>
           ) : (
