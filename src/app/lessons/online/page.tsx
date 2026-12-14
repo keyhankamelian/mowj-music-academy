@@ -7,11 +7,8 @@ import OnlineLessons from "@/components/sections/OnlineLessons";
 export const metadata: Metadata = {
   title: "Online Piano Lessons | Mowj Music Academy",
   description:
-    "Live, one-on-one online piano lessons anywhere in the US and Canada, for all ages, levels and styles. Start with 4 private lessons for $350.",
+    "Live, one-on-one online piano lessons anywhere in the US and Canada, for all ages, levels and styles.",
 };
-
-// Re-render hourly so the Starter Package ends on its own.
-export const revalidate = 3600;
 
 export default function OnlineLessonsPage() {
   return (
@@ -34,6 +31,8 @@ export default function OnlineLessonsPage() {
         },
       ]}
       details={<OnlineLessons />}
+      lessonFormat="Online"
+      bookText="Fill out the form and we’ll reach out within a day to set your weekly lesson time and get you started online."
       format="online"
     />
   );

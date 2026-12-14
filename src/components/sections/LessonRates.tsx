@@ -27,6 +27,13 @@ export const rates: {
   { minutes: 60, length: "60 Minute Lesson", prices: { "in-studio": 130 } },
 ];
 
+/** Lesson options as "30 Minute Lesson ($80)" for the lead form. */
+export function lessonLengthOptions(format: LessonFormat) {
+  return rates
+    .filter((rate) => rate.prices[format] !== undefined)
+    .map((rate) => `${rate.length} ($${rate.prices[format]})`);
+}
+
 const priceClass =
   "font-display text-[1.375rem] font-semibold text-black/75 sm:text-[1.6rem]";
 const labelClass =

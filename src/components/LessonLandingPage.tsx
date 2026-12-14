@@ -2,20 +2,19 @@ import type { ReactNode } from "react";
 import Hero from "@/components/Hero";
 import ScrollLink from "@/components/ScrollLink";
 import Reveal from "@/components/Reveal";
-import LessonRates, { type LessonFormat } from "@/components/sections/LessonRates";
+import ContactForm from "@/components/ContactForm";
+import LessonRates, {
+  lessonLengthOptions,
+  type LessonFormat,
+} from "@/components/sections/LessonRates";
 import Media from "@/components/sections/Media";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import Testimonials from "@/components/sections/Testimonials";
 import WhyMowj from "@/components/sections/WhyMowj";
-import {
-  activeStarterPackages,
-  STARTER_OFFER,
-  starterOfferHeadline,
-} from "@/lib/offer";
 
 /**
- * Ad landing page (/lessons/*). Leads with the Starter Packages, which are
- * bought directly through Stripe; questions go to the contact page.
+ * Ad landing page (/lessons/*): pricing up front and the lead form inline, so
+ * visitors never have to leave the page to sign up.
  */
 type LessonLandingPageProps = {
   eyebrow: string;
@@ -24,8 +23,11 @@ type LessonLandingPageProps = {
   highlights: { title: string; text: string }[];
   /** Optional section shown between Why Mowj and the rates. */
   details?: ReactNode;
-  /** Which format's rates to show. */
+  /** Which format's rates and lesson lengths to show. */
   format: LessonFormat;
+  /** Saved with each lead, e.g. "In-Studio (Echo Park)". */
+  lessonFormat: string;
+  bookText: string;
 };
 
 const darkButton =
@@ -38,13 +40,9 @@ export default function LessonLandingPage({
   highlights,
   details,
   format,
+  lessonFormat,
+  bookText,
 }: LessonLandingPageProps) {
-  // Pages using this template set `revalidate`, so the offer ends on time.
-  const packages = activeStarterPackages();
-  const cta = packages.length
-    ? { href: "#package", label: "Get Started" }
-    : { href: "/contact", label: "Get In Touch" };
-
   return (
     <>
       <Hero>
@@ -58,22 +56,11 @@ export default function LessonLandingPage({
           {intro}
         </p>
         <p className="mt-10 font-display text-xl font-bold sm:text-2xl">
-          {packages.length
-            ? starterOfferHeadline(packages)
-            : "Now Enrolling · Limited Spots"}
+          Now Enrolling &middot; Limited Spots
         </p>
-        {packages.length > 0 && (
-          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
-            Enroll by {STARTER_OFFER.deadline}
-            <br />
-            {STARTER_OFFER.starts}
-            <br />
-            {STARTER_OFFER.availability}
-          </p>
-        )}
         <div className="mt-12">
-          <ScrollLink href={cta.href} className="pill-btn">
-            {cta.label}
+          <ScrollLink href="#book" className="pill-btn">
+            Book Your Lessons
           </ScrollLink>
         </div>
       </Hero>
@@ -106,19 +93,38 @@ export default function LessonLandingPage({
       {details && <Reveal>{details}</Reveal>}
 
       <Reveal>
-        <LessonRates format={format} starterPackages={packages} />
+        <LessonRates format={format} />
       </Reveal>
+
+      <section id="book" className="scroll-mt-6 bg-white text-black">
+        <div className="mx-auto max-w-2xl px-6 py-16 md:py-24">
+          <div className="text-center">
+            <h2 className="section-title font-display font-extrabold uppercase tracking-tight">
+              Book Your Lessons
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-black/80 sm:text-lg">
+              {bookText}
+            </p>
+          </div>
+          <div className="mt-12">
+            <ContactForm
+              lessonFormat={lessonFormat}
+              lessonLengths={lessonLengthOptions(format)}
+            />
+          </div>
+        </div>
+      </section>
 
       <Reveal>
         <Testimonials />
       </Reveal>
 
-      {/* For visitors who keep scrolling to hear more before buying. */}
+      {/* For visitors who keep scrolling to hear more before signing up. */}
       <Reveal>
         <Media />
         <div className="bg-white pb-20 text-center md:pb-28">
-          <ScrollLink href={cta.href} className={darkButton}>
-            {cta.label}
+          <ScrollLink href="#book" className={darkButton}>
+            Book Your Lessons
           </ScrollLink>
         </div>
       </Reveal>

@@ -8,11 +8,6 @@ import OnlineLessons from "@/components/sections/OnlineLessons";
 import LessonRates from "@/components/sections/LessonRates";
 import Testimonials from "@/components/sections/Testimonials";
 import Media from "@/components/sections/Media";
-import {
-  activeStarterPackages,
-  STARTER_OFFER,
-  starterOfferHeadline,
-} from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Piano Lessons | Mowj Music Academy",
@@ -20,11 +15,7 @@ export const metadata: Metadata = {
     "Private piano lessons in all styles, for all levels and ages — online (US & Canada) and in-studio (Echo Park, Los Angeles). Meet your instructor, Keyhan Kamelian.",
 };
 
-// Re-render hourly so the Starter Package ends on its own.
-export const revalidate = 3600;
-
 export default function PianoLessons() {
-  const packages = activeStarterPackages();
   return (
     <>
       <Hero>
@@ -51,31 +42,13 @@ export default function PianoLessons() {
         </div>
 
         <div className="mt-12 space-y-2 font-display text-xl font-bold sm:text-2xl">
-          {packages.length ? (
-            <>
-              <p>{starterOfferHeadline(packages)}</p>
-              <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
-                Enroll by {STARTER_OFFER.deadline}
-                <br />
-                {STARTER_OFFER.starts}
-                <br />
-                {STARTER_OFFER.availability}
-              </p>
-            </>
-          ) : (
-            <>
-              <p>Now Enrolling</p>
-              <p>Limited Spots Available</p>
-            </>
-          )}
+          <p>Now Enrolling</p>
+          <p>Limited Spots Available</p>
         </div>
 
         <div className="mt-12">
-          <ScrollLink
-            href={packages.length ? "#package" : "/contact"}
-            className="pill-btn"
-          >
-            {packages.length ? "Get Started" : "Get In Touch"}
+          <ScrollLink href="/contact" className="pill-btn">
+            Get In Touch
           </ScrollLink>
         </div>
       </Hero>
@@ -91,7 +64,7 @@ export default function PianoLessons() {
         <OnlineLessons />
       </Reveal>
       <Reveal>
-        <LessonRates starterPackages={packages} />
+        <LessonRates />
       </Reveal>
       <Reveal>
         <Testimonials />
