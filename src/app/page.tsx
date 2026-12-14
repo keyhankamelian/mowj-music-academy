@@ -26,12 +26,6 @@ export default function Home() {
           Learn More
         </Link>
       </div>
-
-      <p className="mt-8 text-sm font-semibold text-white/80">
-        <Link href="/gift" className="underline underline-offset-4">
-          Give piano lessons as a gift
-        </Link>
-      </p>
     </Hero>
   );
 }
