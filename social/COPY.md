@@ -43,7 +43,69 @@ Fall 2026: limited spots remain ↓
 
 ---
 
-## In-Studio campaign — website leads (current plan)
+## Winter/Spring 2027 — In-Studio leads (current)
+
+Regular rates: $70 (30 min) · $100 (45 min) · $130 (60 min). No offer; limited openings and the New Year are the reason to act. The ad images have no button on them (Meta's own button sits underneath).
+
+**Campaign:** `Mowj | In-Studio | Winter-Spring 2027`
+- Objective **Leads** → conversion location **Website** → performance goal **Maximize conversions** → pixel event **Lead**
+- Budget **$20/day**
+- Pause every older campaign (Starter Package, Gift, Online).
+
+**Ad set:** `Echo Park 10mi | Advantage+`
+- Location: studio pin, ~10-mile radius, "People living in this location"
+- Advantage+ audience; suggestions: ages 25–60, interests Piano, Classical music, Music education, Parenting; English
+- Placements: **Instagram only** (Feed, Stories, Reels, Explore)
+
+**Every ad:**
+- Feed image from `export/`, Stories image from `export/stories/` (all eight are also in `export/meta-upload-2027/`)
+- CTA button: **Learn More**
+- Website URL: `https://www.mowjmusicacademy.com/lessons/in-studio`
+- URL parameters: `utm_source=meta&utm_medium=paid_social&utm_campaign=instudio_2027&utm_content={{ad.name}}`
+
+### Ad 20 — "Winter/Spring 2027 Enrollment" · `22-ad-2027-enrollment`
+- **Ad name:** `2027-enrollment`
+- **Primary text:** Winter/Spring 2027 enrollment is now open at our Echo Park studio.
+
+  Private, one-on-one piano lessons shaped around your goals and the music you love, from first notes to advanced repertoire. All ages and levels welcome, with lessons from $70.
+
+  Openings are limited. Reserve your weekly spot today.
+- **Headline:** Piano Lessons in Echo Park
+- **Description:** All ages & levels · From $70
+
+### Ad 21 — "This is the year you learn to play." · `23-ad-2027-this-year`
+- **Ad name:** `2027-this-year`
+- **Primary text:** Let 2027 be the year you finally learn to play.
+
+  Private piano lessons in Echo Park, built around you: your goals, your pace, the music you love. Whether you're starting from scratch or coming back after years away, you'll pick up right where you are.
+
+  Winter/Spring 2027 enrollment is open, with limited openings.
+- **Headline:** Make 2027 the Year You Play
+- **Description:** Private lessons · Echo Park
+
+### Ad 22 — Testimonial · `24-ad-2027-testimonial`
+- **Ad name:** `2027-testimonial`
+- **Primary text:** "His lessons are varied and fun. He is patient, while at the same time holding his students to high standards." — Laura H.
+
+  Berklee-trained instruction · Steinway Educational Partner · 100+ students mentored. Private lessons in Echo Park for all ages and levels.
+
+  Winter/Spring 2027 enrollment is open, with limited openings.
+- **Headline:** Private Piano Lessons, Echo Park
+- **Description:** Limited openings for 2027
+
+### Ad 23 — "You always said you'd learn piano." · `25-ad-2027-always-meant-to`
+- **Ad name:** `2027-always-said`
+- **Primary text:** You always said you'd learn piano. This is your sign.
+
+  Private lessons in Echo Park for first-timers and returning players alike, patient and personal, and shaped around the music you want to play. All ages and levels welcome.
+
+  Winter/Spring 2027 enrollment is open, with limited openings.
+- **Headline:** It's Your Turn to Play
+- **Description:** All ages & levels · Echo Park
+
+---
+
+## In-Studio campaign — website leads (Fall 2026, finished)
 
 **Campaign:** `Mowj | In-Studio | Fall 2026`
 - Objective **Leads** → conversion location **Website** → performance goal **Maximize conversions** → pixel event **Lead**
