@@ -25,8 +25,9 @@ export default function Studio() {
               music, and nothing to rush you.
             </p>
             <p>
-              Close to Silver Lake, Los Feliz, Downtown LA and Highland Park.
-              The studio address is shared when you book your first lesson.
+              Close to Silver Lake, Los Feliz, Downtown LA and Highland Park,
+              with plenty of street parking nearby. The studio address is
+              shared when you book your first lesson.
             </p>
           </div>
         </div>

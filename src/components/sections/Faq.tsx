@@ -28,7 +28,7 @@ const questions: Question[] = [
   },
   {
     q: "Where is the studio?",
-    a: "In Echo Park, Los Angeles, close to Silver Lake, Los Feliz, Downtown LA and Highland Park. The address is shared when you book your first lesson.",
+    a: "In Echo Park, Los Angeles, close to Silver Lake, Los Feliz, Downtown LA and Highland Park, with plenty of street parking nearby. The address is shared when you book your first lesson.",
     only: "in-studio",
   },
   {
