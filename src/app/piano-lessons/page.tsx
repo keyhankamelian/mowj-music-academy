@@ -8,6 +8,7 @@ import OnlineLessons from "@/components/sections/OnlineLessons";
 import LessonRates from "@/components/sections/LessonRates";
 import Testimonials from "@/components/sections/Testimonials";
 import Media from "@/components/sections/Media";
+import Faq from "@/components/sections/Faq";
 import { ENROLLMENT } from "@/lib/enrollment";
 
 export const metadata: Metadata = {
@@ -66,6 +67,9 @@ export default function PianoLessons() {
       </Reveal>
       <Reveal>
         <LessonRates />
+      </Reveal>
+      <Reveal>
+        <Faq />
       </Reveal>
       <Reveal>
         <Testimonials />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LessonLandingPage from "@/components/LessonLandingPage";
+import Studio from "@/components/sections/Studio";
 
 // Landing page for the in-studio Meta campaign.
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function InStudioLessons() {
           text: "Every lesson is shaped around your goals, the music you love and the way you learn.",
         },
       ]}
+      details={<Studio />}
       lessonFormat="In-Studio (Echo Park)"
       bookText="Fill out the form and we’ll reach out within a day to set your weekly lesson time at the Echo Park studio."
       format="in-studio"

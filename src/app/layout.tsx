@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import MetaPixelPageView from "@/components/MetaPixelPageView";
 import { GTM_ID, GOOGLE_TAG_ID } from "@/lib/gtag";
 import { META_PIXEL_ID } from "@/lib/metaPixel";
+import StructuredData from "@/components/StructuredData";
 
 // Fonts are self-hosted (latin variable files from Google Fonts, OFL) so
 // builds never depend on downloading them from Google.
@@ -58,6 +59,7 @@ export default function RootLayout({
       className={`${heading.variable} ${body.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
+        <StructuredData />
         {GTM_ID && (
           <noscript>
             <iframe

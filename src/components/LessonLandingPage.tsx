@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import ScrollLink from "@/components/ScrollLink";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
+import Faq from "@/components/sections/Faq";
 import LessonRates, {
   lessonLengthOptions,
   type LessonFormat,
@@ -118,6 +119,10 @@ export default function LessonLandingPage({
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <Faq format={format} />
+      </Reveal>
 
       <Reveal>
         <Testimonials />

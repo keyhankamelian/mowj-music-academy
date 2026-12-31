@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { reportContactFormConversion } from "@/lib/gtag";
 import { reportMetaLead } from "@/lib/metaPixel";
 
@@ -42,6 +43,7 @@ export default function ContactForm({
   lessonFormat,
   lessonLengths = [],
 }: ContactFormProps) {
+  const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
 
@@ -82,6 +84,8 @@ export default function ContactForm({
       reportContactFormConversion();
       reportMetaLead();
       form.reset();
+      // Client-side navigation, so the conversion pings above still go out.
+      router.push("/thank-you");
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong.");

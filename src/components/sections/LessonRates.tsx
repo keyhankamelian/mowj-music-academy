@@ -1,5 +1,3 @@
-import StarterPackages from "@/components/sections/StarterPackages";
-import type { StarterPackage } from "@/lib/offer";
 
 export type LessonFormat = "in-studio" | "online";
 
@@ -43,24 +41,15 @@ const itemTitleClass =
 
 export default function LessonRates({
   format,
-  starterPackages = [],
 }: {
   /** Show one format's rates (landing pages). Omit to show both. */
   format?: LessonFormat;
-  /** New-student packages shown above the rates, while they're offered. */
-  starterPackages?: StarterPackage[];
 }) {
   const formats: LessonFormat[] = format ? [format] : ["in-studio", "online"];
 
   return (
     <section className="bg-white text-black">
       <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-24">
-        {starterPackages.length > 0 && (
-          <div className="mb-20 md:mb-28">
-            <StarterPackages packages={starterPackages} />
-          </div>
-        )}
-
         <h2 className="section-title font-display font-extrabold uppercase tracking-tight">
           Lesson Rates
         </h2>
