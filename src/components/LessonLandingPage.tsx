@@ -11,6 +11,7 @@ import Media from "@/components/sections/Media";
 import MeetInstructor from "@/components/sections/MeetInstructor";
 import Testimonials from "@/components/sections/Testimonials";
 import WhyMowj from "@/components/sections/WhyMowj";
+import { ENROLLMENT } from "@/lib/enrollment";
 
 /**
  * Ad landing page (/lessons/*): pricing up front and the lead form inline, so
@@ -56,7 +57,10 @@ export default function LessonLandingPage({
           {intro}
         </p>
         <p className="mt-10 font-display text-xl font-bold sm:text-2xl">
-          Now Enrolling &middot; Limited Spots
+          {ENROLLMENT.season}
+        </p>
+        <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
+          {ENROLLMENT.note}
         </p>
         <div className="mt-12">
           <ScrollLink href="#book" className="pill-btn">

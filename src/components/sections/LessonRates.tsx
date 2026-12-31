@@ -17,17 +17,17 @@ export const rates: {
   {
     minutes: 30,
     length: "30 Minute Lesson",
-    prices: { "in-studio": 80, online: 80 },
+    prices: { "in-studio": 70, online: 70 },
   },
   {
     minutes: 45,
     length: "45 Minute Lesson",
-    prices: { "in-studio": 105, online: 105 },
+    prices: { "in-studio": 100, online: 100 },
   },
   { minutes: 60, length: "60 Minute Lesson", prices: { "in-studio": 130 } },
 ];
 
-/** Lesson options as "30 Minute Lesson ($80)" for the lead form. */
+/** Lesson options as "30 Minute Lesson ($70)" for the lead form. */
 export function lessonLengthOptions(format: LessonFormat) {
   return rates
     .filter((rate) => rate.prices[format] !== undefined)

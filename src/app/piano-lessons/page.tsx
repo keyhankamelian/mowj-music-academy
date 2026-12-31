@@ -8,6 +8,7 @@ import OnlineLessons from "@/components/sections/OnlineLessons";
 import LessonRates from "@/components/sections/LessonRates";
 import Testimonials from "@/components/sections/Testimonials";
 import Media from "@/components/sections/Media";
+import { ENROLLMENT } from "@/lib/enrollment";
 
 export const metadata: Metadata = {
   title: "Piano Lessons | Mowj Music Academy",
@@ -42,8 +43,8 @@ export default function PianoLessons() {
         </div>
 
         <div className="mt-12 space-y-2 font-display text-xl font-bold sm:text-2xl">
-          <p>Now Enrolling</p>
-          <p>Limited Spots Available</p>
+          <p>{ENROLLMENT.season}</p>
+          <p>{ENROLLMENT.note}</p>
         </div>
 
         <div className="mt-12">

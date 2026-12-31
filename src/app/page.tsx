@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import { ENROLLMENT } from "@/lib/enrollment";
 
 export default function Home() {
   return (
@@ -18,7 +19,9 @@ export default function Home() {
       </div>
 
       <p className="mx-auto mt-14 max-w-xl text-base font-semibold text-white/90 sm:text-lg">
-        Now Enrolling. Limited Spots Available
+        {ENROLLMENT.season}
+        <br />
+        {ENROLLMENT.note}
       </p>
 
       <div className="mt-12">
